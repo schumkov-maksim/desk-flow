@@ -67,7 +67,11 @@ jobs:
       - name: Pull Vercel environment
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
 
+      # NITRO_PRESET: Auf dem GitHub-Runner erkennt Nuxt sonst "GitHub Actions" statt Vercel,
+      # baut einen Node-Server nach .output und Vercel findet nichts ("No Output Directory").
       - name: Build
+        env:
+          NITRO_PRESET: vercel
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy
