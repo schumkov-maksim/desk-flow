@@ -65,7 +65,8 @@ function createInMobileColumn() {
   height: 100%;
   min-height: 0;
 
-  &__tabs { display: none; }
+  // > statt &__: stärker als .status { display } der Kind-Komponente
+  > .page__tabs { display: none; }
 }
 
 .board {
@@ -93,7 +94,7 @@ function createInMobileColumn() {
 
 // ---------- Mobile: eine Spalte, Umschalten über Status-Tabs ----------
 @include down(mobile) {
-  .page__tabs { display: flex; }
+  .page > .page__tabs { display: flex; }
 
   .board {
     display: block;

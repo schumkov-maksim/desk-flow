@@ -28,6 +28,7 @@ const rest = computed(() => props.members.length - visible.value.length)
   > * + * { margin-left: -8px; }
 
   &--sm > * + * { margin-left: -6px; }
-  &__more { color: var(--text-2); }
+  // stärker als .avatar { color } von UiAvatar
+  > .stack__more { color: var(--text-2); }
 }
 </style>
