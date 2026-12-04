@@ -59,7 +59,8 @@ const emit = defineEmits<{ create: [] }>()
     padding: 10px 16px;
 
     &__crumb { font-weight: 500; span { color: inherit; } }
-    &__team  { display: none; }
+    // stärker als .stack { display } von UiAvatarStack
+    .topbar__actions > &__team { display: none; }
 
     // Auf Mobile übernimmt der Floating-Button
     &__create { display: none; }

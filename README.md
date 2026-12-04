@@ -10,7 +10,9 @@ npm run dev        # http://localhost:3000
 npm run typecheck  # TypeScript prüfen
 ```
 
-Daten liegen als JSON unter `.data/db/` (Nitro-Storage). Beim ersten Start wird ein Beispiel-Board angelegt;
+Deployment auf Vercel: siehe **[DEPLOY.md](DEPLOY.md)**.
+
+Daten liegen lokal als JSON unter `.data/db/`, auf Vercel in Upstash Redis (`server/plugins/storage.ts`). Beim ersten Start wird ein Beispiel-Board angelegt;
 zum Zurücksetzen den Ordner löschen.
 
 ## Struktur

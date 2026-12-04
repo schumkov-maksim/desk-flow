@@ -41,6 +41,7 @@ export async function getBoard(boardId: string): Promise<Board> {
 
 /** Ältere gespeicherte Daten an das aktuelle Modell anpassen */
 function normalize(board: Board): Board {
+  board.version ??= 0
   for (const card of board.cards) {
     card.comments ??= []
     // Titelbild wurde entfernt
@@ -49,27 +50,44 @@ function normalize(board: Board): Board {
   return board
 }
 
-async function saveBoard(board: Board) {
-  await storage().setItem(key(board.id), board)
+/**
+ * Lesen → Ändern → Speichern für ein Board.
+ *
+ * 1. Innerhalb einer Server-Instanz: Warteschlange pro Board (keine parallelen Änderungen).
+ * 2. Zwischen Instanzen (Vercel startet mehrere): Versionsprüfung direkt vor dem Speichern.
+ *    Hat eine andere Instanz inzwischen gespeichert, wird die Änderung auf dem neuen
+ *    Stand wiederholt. Ein sehr kleines Zeitfenster bleibt – für ein Team-Board ausreichend;
+ *    für viele gleichzeitige Nutzer wäre eine Datenbank mit Transaktionen der nächste Schritt.
+ */
+const queues = new Map<string, Promise<unknown>>()
+const MAX_ATTEMPTS = 3
+
+async function mutateOnce<T>(boardId: string, fn: (board: Board) => T | Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    const board = await getBoard(boardId)
+    const baseVersion = board.version
+    const result = await fn(board)
+
+    const current = await storage().getItem(key(boardId))
+    if ((current?.version ?? 0) !== baseVersion) {
+      if (attempt >= MAX_ATTEMPTS) {
+        throw createError({ statusCode: 409, statusMessage: 'Board wurde gleichzeitig geändert – bitte erneut versuchen' })
+      }
+      continue
+    }
+
+    board.version = baseVersion + 1
+    await storage().setItem(key(boardId), board)
+    return result
+  }
 }
 
-/**
- * Serialisiert Schreibzugriffe pro Board (Lesen → Ändern → Speichern),
- * damit parallele Requests sich nicht gegenseitig überschreiben.
- */
-const locks = new Map<string, Promise<unknown>>()
-
 function mutate<T>(boardId: string, fn: (board: Board) => T | Promise<T>): Promise<T> {
-  const previous = locks.get(boardId) ?? Promise.resolve()
-  const next = previous.catch(() => {}).then(async () => {
-    const board = await getBoard(boardId)
-    const result = await fn(board)
-    await saveBoard(board)
-    return result
-  })
-  locks.set(boardId, next)
+  const previous = queues.get(boardId) ?? Promise.resolve()
+  const next = previous.catch(() => {}).then(() => mutateOnce(boardId, fn))
+  queues.set(boardId, next)
   void next.finally(() => {
-    if (locks.get(boardId) === next) locks.delete(boardId)
+    if (queues.get(boardId) === next) queues.delete(boardId)
   }).catch(() => {})
   return next
 }

@@ -146,7 +146,8 @@ const href = computed(() => `${boardPath(props.task.board.id)}?card=${encodeURIC
     padding: 14px;
 
     &__title { white-space: normal; }
-    &__tag   { display: none; }
+    // stärker als .tag { display } von UiTag
+    .task__meta > &__tag { display: none; }
     &__side  { grid-column: 2; justify-content: flex-start; }
     &__check { width: 28px; height: 28px; align-self: start; }
   }
