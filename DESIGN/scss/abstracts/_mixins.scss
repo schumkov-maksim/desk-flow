@@ -1,0 +1,57 @@
+@use "sass:map";
+@use "tokens" as *;
+
+// Medien-Abfrage nach Breakpoint-Name:  @include down(tablet) { … }
+@mixin down($bp) {
+  @media (max-width: map.get($breakpoints, $bp)) { @content; }
+}
+
+@mixin up($bp) {
+  @media (min-width: map.get($breakpoints, $bp) + 1) { @content; }
+}
+
+// Hover nur auf Geräten mit Maus
+@mixin hover {
+  @media (hover: hover) {
+    &:hover { @content; }
+  }
+}
+
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  @if $gap != 0 { gap: $gap; }
+}
+
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
+@mixin scrollbar($size: 6px, $thumb: #cfd1e0, $border: null) {
+  &::-webkit-scrollbar { width: $size; height: $size; }
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: 99px;
+    @if $border { border: 3px solid $border; }
+  }
+}
+
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+// Farbiger Strich oben (Spalten)
+@mixin top-stripe($color: var(--col)) {
+  background-image: linear-gradient($color, $color);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+}
+
+@mixin label-caps {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}

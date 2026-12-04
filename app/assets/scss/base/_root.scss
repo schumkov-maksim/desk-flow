@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+// SASS-Maps → CSS-Variablen (Laufzeit, z. B. für Inline-Styles & spätere Themes)
+:root {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+  @each $name, $value in $palette {
+    --c-#{$name}: #{$value};
+  }
+  --col-w: #{$col-w};
+}

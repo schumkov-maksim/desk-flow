@@ -1,0 +1,71 @@
+@use "../abstracts" as *;
+
+.btn {
+  @include flex-center(6px);
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .15s, transform .15s $ease, box-shadow .15s;
+
+  &--primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(109, 93, 252, .35);
+
+    @include hover { background: var(--primary-hover); transform: translateY(-1px); }
+    &:active { transform: translateY(0); }
+  }
+}
+
+.icon-btn {
+  position: relative;
+  @include grid-center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--text-2);
+  transition: background .15s, color .15s;
+
+  @include hover { background: var(--surface-2); color: var(--text); }
+
+  &--sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 16px;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--c-rose);
+    box-sizing: content-box;
+  }
+}
+
+.logo {
+  @include grid-center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: $gradient-brand;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(109, 93, 252, .45);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--dot);
+}

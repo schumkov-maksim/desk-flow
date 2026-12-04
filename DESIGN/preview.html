@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Desk – Gerätevorschau</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh;
+      padding: 40px 24px 60px;
+      background: radial-gradient(circle at 20% 0%, #2a2350, #12121f 60%);
+      font-family: Inter, system-ui, sans-serif;
+      color: #e8e8f5;
+    }
+    h1 { text-align: center; font-size: 26px; letter-spacing: -.02em; }
+    p.sub { margin: 6px 0 40px; text-align: center; color: #8d8eab; }
+    p.sub a { color: #a99dff; }
+    .devices { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 48px; }
+    figure { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    figcaption { font-size: 13px; font-weight: 600; color: #b4b5cf; }
+    figcaption small { color: #6f7091; font-weight: 500; }
+
+    .frame {
+      padding: var(--bezel);
+      border-radius: var(--r);
+      background: #0b0b14;
+      box-shadow: 0 0 0 2px #34345a, 0 30px 60px rgba(0,0,0,.5);
+    }
+    .frame__screen {
+      overflow: hidden;
+      border-radius: calc(var(--r) - var(--bezel));
+      background: #fff;
+    }
+    .frame iframe {
+      width: calc(var(--w) * 1px);
+      height: calc(var(--h) * 1px);
+      border: 0;
+      transform: scale(var(--s));
+      transform-origin: 0 0;
+    }
+    .tablet-p { --w: 820; --h: 1180; --s: .55; --bezel: 14px; --r: 32px; }
+    .tablet-l { --w: 1180; --h: 820; --s: .55; --bezel: 14px; --r: 32px; }
+    .phone    { --w: 390;  --h: 844;  --s: .8;  --bezel: 10px; --r: 44px; }
+    .frame { width: calc(var(--w) * var(--s) * 1px + var(--bezel) * 2); height: calc(var(--h) * var(--s) * 1px + var(--bezel) * 2); }
+    .frame__screen { width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px); }
+  </style>
+</head>
+<body>
+  <h1>Kanban Desk</h1>
+  <p class="sub">Gerätevorschau · <a href="index.html">Desktop</a> · <a href="tablet.html">Tablet</a> · <a href="mobile.html">Mobile</a></p>
+
+  <div class="devices">
+    <figure>
+      <div class="frame phone"><div class="frame__screen"><iframe src="mobile.html" title="Mobile"></iframe></div></div>
+      <figcaption>Mobile <small>390 × 844</small></figcaption>
+    </figure>
+    <figure>
+      <div class="frame tablet-p"><div class="frame__screen"><iframe src="tablet.html" title="Tablet hochkant"></iframe></div></div>
+      <figcaption>Tablet hochkant <small>820 × 1180</small></figcaption>
+    </figure>
+    <figure>
+      <div class="frame tablet-l"><div class="frame__screen"><iframe src="tablet.html" title="Tablet quer"></iframe></div></div>
+      <figcaption>Tablet quer <small>1180 × 820</small></figcaption>
+    </figure>
+  </div>
+</body>
+</html>

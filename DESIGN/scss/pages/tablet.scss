@@ -1,0 +1,81 @@
+// =========================================================
+// Tablet (ca. 768–1180 px, hoch & quer)
+// =========================================================
+@use "../abstracts" as *;
+@use "../components";
+@use "../layout/topbar";
+@use "../layout/rail";
+
+$touch: 42px; // Mindestgröße für Touch-Ziele
+
+:root { --col-w: 272px; }
+
+.t-app {
+  display: grid;
+  grid-template-columns: $rail-w 1fr;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+
+  .topbar {
+    gap: 14px;
+    padding: 14px 22px;
+
+    &__heading h1 { font-size: 18px; }
+  }
+
+  .search { max-width: 260px; height: $touch; }
+  .btn, .icon-btn:not(.icon-btn--sm) { height: $touch; }
+  .icon-btn:not(.icon-btn--sm) { width: $touch; }
+
+  .toolbar { padding: 14px 22px; }
+  .board   { gap: 14px; padding: 2px 22px 22px; scroll-padding: 0 22px; }
+  .chip    { height: 36px; }
+  .tab     { padding: 8px 14px; }
+  .card    { padding: 15px; }
+}
+
+// ---------- Sprint-Übersicht ----------
+.t-stats {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto;
+  gap: 12px;
+  padding: 16px 22px 0;
+}
+
+.t-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: $radius;
+  background: var(--surface);
+
+  &__label { @include label-caps; color: var(--text-3); }
+  strong   { font-size: 16px; font-weight: 700; }
+  &__warn  { color: var(--c-rose); }
+
+  &__row {
+    @include flex-center(12px);
+    .progress__bar { flex: 1; height: 8px; }
+  }
+}
+
+// ---------- Hochformat (schmal) ----------
+@media (max-width: 860px) {
+  .t-app {
+    grid-template-columns: 68px 1fr;
+    .search { display: none; }
+    .filters .chip:not(.chip--active):not(.chip--ghost) { display: none; }
+  }
+  :root { --col-w: 264px; }
+  .t-stats { grid-template-columns: 1fr 1fr; }
+  .t-stat:last-child { display: none; }
+}
+
+// ---------- Querformat (breit) ----------
+@media (min-width: 1100px) {
+  :root { --col-w: 300px; }
+}

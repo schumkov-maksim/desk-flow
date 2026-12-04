@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Kanban Desk – Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <div class="m-app">
+
+    <!-- Status-Umschaltung (ohne JS, per Radio) -->
+    <input type="radio" name="col" id="col-backlog">
+    <input type="radio" name="col" id="col-todo">
+    <input type="radio" name="col" id="col-progress" checked>
+    <input type="radio" name="col" id="col-review">
+    <input type="radio" name="col" id="col-done">
+
+    <!-- Header -->
+    <header class="m-header">
+      <button class="icon-btn" aria-label="Projekte">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+      </button>
+      <div class="m-header__title">
+        <small>Website Relaunch</small>
+        <h1>Sprint 14</h1>
+      </div>
+      <button class="icon-btn" aria-label="Suchen">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <span class="avatar" style="--av: #6d5dfc">MS</span>
+    </header>
+
+    <div class="m-sprint">
+      <span>11 / 15 erledigt</span>
+      <div class="progress__bar"><span style="width: 73%"></span></div>
+      <span>73%</span>
+    </div>
+
+    <!-- Status-Tabs -->
+    <nav class="m-status">
+      <label for="col-backlog"  style="--col: var(--c-slate)"><span class="column__dot"></span>Backlog <span class="column__count">4</span></label>
+      <label for="col-todo"     style="--col: var(--c-sky)"><span class="column__dot"></span>Zu erledigen <span class="column__count">3</span></label>
+      <label for="col-progress" style="--col: var(--c-amber)"><span class="column__dot"></span>In Arbeit <span class="column__count">3</span></label>
+      <label for="col-review"   style="--col: var(--c-violet)"><span class="column__dot"></span>Review <span class="column__count">2</span></label>
+      <label for="col-done"     style="--col: var(--c-green)"><span class="column__dot"></span>Erledigt <span class="column__count">3</span></label>
+    </nav>
+
+    <!-- Listen -->
+    <main class="m-lists">
+
+      <!-- Backlog -->
+      <section class="m-list m-list--backlog">
+        <div class="m-list__head"><span>4 Aufgaben</span><button>Sortieren</button></div>
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--violet">Design</span></div>
+          <h3 class="card__title">Moodboard für neue Startseite erstellen</h3>
+          <footer class="card__meta">
+            <span class="meta"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>3</span>
+            <span class="avatar avatar--sm" style="--av: #ec4899">JW</span>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--amber">Content</span><span class="tag tag--slate">SEO</span></div>
+          <h3 class="card__title">Texte für „Über uns“ überarbeiten</h3>
+          <footer class="card__meta">
+            <span class="meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>18. Dez</span>
+            <span class="avatar avatar--sm" style="--av: #f59e0b">LB</span>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+          <h3 class="card__title">Dark-Mode-Variablen definieren</h3>
+          <footer class="card__meta">
+            <span class="priority priority--low">Niedrig</span>
+            <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+          </footer>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Analytics-Events dokumentieren</h3>
+          <footer class="card__meta">
+            <span class="meta"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>1</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Zu erledigen -->
+      <section class="m-list m-list--todo">
+        <div class="m-list__head"><span>3 Aufgaben</span><button>Sortieren</button></div>
+        <article class="card">
+          <div class="card__cover" style="--cover: linear-gradient(135deg, #a78bfa, #60a5fa)"></div>
+          <div class="card__tags"><span class="tag tag--violet">Design</span><span class="tag tag--rose">Dringend</span></div>
+          <h3 class="card__title">Hero-Bereich: 3 Layout-Varianten</h3>
+          <p class="card__desc">Varianten für Desktop und Mobile, inkl. Animation beim Scrollen.</p>
+          <footer class="card__meta">
+            <span class="meta meta--warn"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Morgen</span>
+            <div class="avatar-stack avatar-stack--sm">
+              <span class="avatar avatar--sm" style="--av: #ec4899">JW</span>
+              <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+            </div>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+          <h3 class="card__title">Pinia-Store für Boards anlegen</h3>
+          <footer class="card__meta">
+            <span class="priority priority--mid">Mittel</span>
+            <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--sky">Backend</span></div>
+          <h3 class="card__title">REST-Endpunkte für Karten</h3>
+          <footer class="card__meta">
+            <span class="priority priority--high">Hoch</span>
+            <span class="avatar avatar--sm" style="--av: #14b8a6">AK</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- In Arbeit -->
+      <section class="m-list m-list--progress">
+        <div class="m-list__head"><span>3 von max. 4</span><button>Sortieren</button></div>
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+          <h3 class="card__title">Drag &amp; Drop zwischen Spalten</h3>
+          <div class="progress">
+            <div class="progress__head"><span>Fortschritt</span><span>65%</span></div>
+            <div class="progress__bar"><span style="width: 65%"></span></div>
+          </div>
+          <footer class="card__meta">
+            <span class="meta"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>5/8</span>
+            <span class="meta"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>12</span>
+            <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+          </footer>
+        </article>
+
+        <!-- Wisch-Geste: nach links → in nächste Spalte verschieben -->
+        <div class="m-swipe">
+          <span class="m-swipe__action">
+            Review
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <article class="card">
+            <div class="card__tags"><span class="tag tag--violet">Design</span></div>
+            <h3 class="card__title">Icon-Set vereinheitlichen</h3>
+            <footer class="card__meta">
+              <span class="meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>12. Dez</span>
+              <span class="avatar avatar--sm" style="--av: #ec4899">JW</span>
+            </footer>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--sky">Backend</span></div>
+          <h3 class="card__title">Authentifizierung mit JWT</h3>
+          <footer class="card__meta">
+            <span class="priority priority--high">Hoch</span>
+            <span class="avatar avatar--sm" style="--av: #14b8a6">AK</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Review -->
+      <section class="m-list m-list--review">
+        <div class="m-list__head"><span>2 Aufgaben</span><button>Sortieren</button></div>
+        <article class="card">
+          <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+          <h3 class="card__title">Responsive Navigation</h3>
+          <footer class="card__meta">
+            <span class="meta"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>6/6</span>
+            <span class="avatar avatar--sm" style="--av: #f59e0b">LB</span>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="card__cover" style="--cover: linear-gradient(135deg, #fbbf24, #f472b6)"></div>
+          <div class="card__tags"><span class="tag tag--amber">Content</span></div>
+          <h3 class="card__title">Newsletter-Template</h3>
+          <footer class="card__meta">
+            <span class="meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>10. Dez</span>
+            <span class="avatar avatar--sm" style="--av: #f59e0b">LB</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Erledigt -->
+      <section class="m-list m-list--done">
+        <div class="m-list__head"><span>3 Aufgaben</span><button>Archivieren</button></div>
+        <article class="card card--done">
+          <div class="card__tags"><span class="tag tag--violet">Design</span></div>
+          <h3 class="card__title">Farbpalette festlegen</h3>
+          <footer class="card__meta">
+            <span class="meta meta--ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Fertig</span>
+            <span class="avatar avatar--sm" style="--av: #ec4899">JW</span>
+          </footer>
+        </article>
+        <article class="card card--done">
+          <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+          <h3 class="card__title">Nuxt-Projekt aufsetzen</h3>
+          <footer class="card__meta">
+            <span class="meta meta--ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Fertig</span>
+            <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+          </footer>
+        </article>
+        <article class="card card--done">
+          <h3 class="card__title">Kick-off-Meeting</h3>
+          <footer class="card__meta">
+            <span class="meta meta--ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Fertig</span>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating Button -->
+    <button class="m-fab" aria-label="Neue Aufgabe">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <!-- Tab-Leiste -->
+    <nav class="m-tabbar">
+      <a href="#" class="is-active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="11" rx="2"/></svg>
+        Board
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+        Meine
+        <span class="m-tabbar__badge">7</span>
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Kalender
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        Inbox
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

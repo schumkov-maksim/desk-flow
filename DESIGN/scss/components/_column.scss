@@ -1,0 +1,106 @@
+@use "../abstracts" as *;
+
+.column {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--col-w);
+  max-height: 100%;
+  border-radius: $radius-lg;
+  background-color: var(--surface-2);
+  @include top-stripe;
+  scroll-snap-align: start;
+
+  &__head {
+    @include flex-center(8px);
+    padding: 16px 12px 10px 16px;
+
+    h2 { font-size: 14px; font-weight: 600; }
+    .icon-btn { margin-left: auto; }
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--col);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--col) 20%, transparent);
+  }
+
+  &__count {
+    padding: 1px 8px;
+    border-radius: 99px;
+    background: var(--surface);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+
+    small { font-weight: 500; color: var(--text-3); }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 60px;
+    padding: 4px 10px 10px;
+    overflow-y: auto;
+    @include scrollbar;
+  }
+
+  &__add {
+    margin: 0 10px 10px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: left;
+    font-weight: 500;
+    color: var(--text-3);
+    transition: background .15s, color .15s;
+
+    @include hover { background: var(--surface); color: var(--primary); }
+  }
+}
+
+// Eingeklappte Spalte (Tablet)
+.column-collapsed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 52px;
+  align-self: stretch;
+  max-height: 100%;
+  padding: 18px 0;
+  border-radius: $radius-lg;
+  background-color: var(--surface-2);
+  @include top-stripe;
+  scroll-snap-align: start;
+  transition: background-color .15s;
+
+  @include hover { background-color: #e3e5f0; }
+
+  &__title {
+    writing-mode: vertical-rl;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+// "Spalte hinzufügen"
+.column-add {
+  @include flex-center(8px);
+  justify-content: center;
+  flex: 0 0 var(--col-w);
+  height: 56px;
+  border: 2px dashed #d4d6e4;
+  border-radius: $radius-lg;
+  font-weight: 600;
+  color: var(--text-3);
+  transition: border-color .15s, color .15s, background .15s;
+
+  @include hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}

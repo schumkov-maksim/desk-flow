@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+// SASS-Maps → CSS-Variablen
+:root {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+  @each $name, $value in $palette {
+    --c-#{$name}: #{$value};
+  }
+  --col-w: #{$col-w};
+}

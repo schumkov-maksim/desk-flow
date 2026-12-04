@@ -1,0 +1,5 @@
+// Globale Styles – Komponenten-Styles liegen in den SFCs (scoped).
+// Tokens & Mixins werden per Vite `additionalData` überall eingebunden.
+@use "base/root";
+@use "base/reset";
+@use "base/controls";

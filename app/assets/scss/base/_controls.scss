@@ -1,0 +1,134 @@
+@use "../abstracts" as *;
+
+// Globale Bedienelemente (in vielen Komponenten genutzt)
+
+.btn {
+  @include flex-center(6px);
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .15s, color .15s, transform .15s $ease, box-shadow .15s;
+  @include focus-ring;
+
+  &:disabled { opacity: .55; cursor: not-allowed; }
+
+  &--primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(109, 93, 252, .35);
+
+    @include hover { background: var(--primary-hover); transform: translateY(-1px); }
+    &:active { transform: translateY(0); }
+  }
+
+  &--ghost {
+    color: var(--text-2);
+    @include hover { background: var(--surface-2); color: var(--text); }
+  }
+
+  &--danger {
+    color: var(--c-rose);
+    @include hover { background: color-mix(in srgb, var(--c-rose) 10%, transparent); }
+  }
+
+  &--danger-solid {
+    background: var(--c-rose);
+    color: #fff;
+  }
+}
+
+.icon-btn {
+  position: relative;
+  @include grid-center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--text-2);
+  transition: background .15s, color .15s;
+  @include focus-ring;
+
+  @include hover { background: var(--surface-2); color: var(--text); }
+
+  &--sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+}
+
+.chip {
+  @include flex-center(6px);
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: border-color .15s, color .15s, background .15s;
+  @include focus-ring;
+
+  @include hover { border-color: #c9cce0; color: var(--text); }
+
+  &--active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+    @include hover { color: #fff; }
+  }
+}
+
+// ---------- Formulare ----------
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    @include label-caps;
+    color: var(--text-3);
+  }
+
+  &__error {
+    font-size: 12px;
+    color: var(--c-rose);
+  }
+}
+
+.input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  outline: 0;
+  transition: border-color .15s, box-shadow .15s;
+
+  &:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+
+  &--title {
+    border-color: transparent;
+    padding-inline: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+
+    &:focus { padding-inline: 12px; }
+  }
+}
+
+textarea.input { min-height: 96px; resize: vertical; line-height: 1.5; }
+select.input   { appearance: none; padding-right: 32px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9cb3' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 16px; }
+
+.sr-only { @include visually-hidden; }

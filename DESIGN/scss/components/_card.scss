@@ -1,0 +1,120 @@
+@use "../abstracts" as *;
+
+// ---------- Karte ----------
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  background: var(--surface);
+  box-shadow: $shadow-sm;
+  cursor: grab;
+  transition: transform .2s $ease, box-shadow .2s $ease, border-color .2s;
+
+  @include hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+    border-color: var(--border);
+  }
+  &:active { cursor: grabbing; }
+
+  // Zustand: wird gerade gezogen
+  &--dragging {
+    transform: rotate(-1.5deg);
+    box-shadow: $shadow-lg;
+    border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    @include hover { transform: rotate(-1.5deg) translateY(-2px); }
+  }
+
+  &--done {
+    opacity: .85;
+    .card__title { color: var(--text-3); text-decoration: line-through; }
+  }
+
+  &__cover {
+    height: 84px;
+    margin: -6px -6px 0;
+    border-radius: 8px;
+    background: var(--cover);
+  }
+
+  &__tags  { display: flex; flex-wrap: wrap; gap: 6px; }
+  &__title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  &__desc  { font-size: 13px; color: var(--text-2); }
+
+  &__meta {
+    @include flex-center(12px);
+    padding-top: 2px;
+    > :last-child { margin-left: auto; }
+  }
+}
+
+.card-placeholder {
+  @include grid-center;
+  height: 70px;
+  border: 2px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: $radius;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+// ---------- Meta-Infos ----------
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+
+  svg { width: 14px; height: 14px; }
+
+  &--warn { color: var(--c-rose); }
+  &--ok   { color: var(--c-green); }
+}
+
+// ---------- Tags (aus SASS-Map generiert) ----------
+.tag {
+  padding: 2px 8px;
+  border-radius: $radius-sm;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t);
+  background: color-mix(in srgb, var(--t) 12%, transparent);
+
+  @each $name, $color in $tag-colors {
+    &--#{$name} { --t: #{$color}; }
+  }
+}
+
+// ---------- Priorität ----------
+$priorities: (
+  low:  var(--c-slate),
+  mid:  #d97706,
+  high: var(--c-rose),
+);
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p);
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  @each $name, $color in $priorities {
+    &--#{$name} { --p: #{$color}; }
+  }
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Desk – Tablet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tablet.css">
+</head>
+<body>
+  <div class="t-app">
+
+    <!-- ============ Icon-Leiste (statt Sidebar) ============ -->
+    <aside class="rail">
+      <span class="logo">K</span>
+
+      <nav class="rail__nav">
+        <a href="#" class="rail__item rail__item--active" data-label="Boards">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="11" rx="2"/></svg>
+        </a>
+        <a href="#" class="rail__item" data-label="Meine Aufgaben">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+          <span class="rail__badge">7</span>
+        </a>
+        <a href="#" class="rail__item" data-label="Kalender">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </a>
+        <a href="#" class="rail__item" data-label="Berichte">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        </a>
+
+        <span class="rail__sep"></span>
+
+        <a href="#" class="rail__project rail__project--active" style="--dot: var(--c-violet)" data-label="Website Relaunch">WR</a>
+        <a href="#" class="rail__project" style="--dot: var(--c-teal)" data-label="Mobile App">MA</a>
+        <a href="#" class="rail__project" style="--dot: var(--c-amber)" data-label="Marketing Q1">MQ</a>
+        <a href="#" class="rail__item rail__item--add" data-label="Neues Projekt">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
+      </nav>
+
+      <span class="avatar" style="--av: #6d5dfc">MS</span>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__heading">
+          <p class="breadcrumb">Website Relaunch</p>
+          <h1>Sprint 14 · Dezember</h1>
+        </div>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" placeholder="Suchen…">
+        </div>
+
+        <div class="topbar__actions">
+          <button class="icon-btn" aria-label="Benachrichtigungen">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="icon-btn__badge"></span>
+          </button>
+          <button class="btn btn--primary">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Neu</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sprint-Übersicht -->
+      <div class="t-stats">
+        <div class="t-stat">
+          <span class="t-stat__label">Sprint-Fortschritt</span>
+          <div class="t-stat__row">
+            <strong>11 / 15</strong>
+            <div class="progress__bar"><span style="width: 73%"></span></div>
+          </div>
+        </div>
+        <div class="t-stat">
+          <span class="t-stat__label">Fällig diese Woche</span>
+          <strong class="t-stat__warn">4 Aufgaben</strong>
+        </div>
+        <div class="t-stat">
+          <span class="t-stat__label">Team</span>
+          <div class="avatar-stack avatar-stack--sm">
+            <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+            <span class="avatar avatar--sm" style="--av: #14b8a6">AK</span>
+            <span class="avatar avatar--sm" style="--av: #f59e0b">LB</span>
+            <span class="avatar avatar--sm" style="--av: #ec4899">JW</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs">
+          <button class="tab tab--active">Board</button>
+          <button class="tab">Liste</button>
+          <button class="tab">Timeline</button>
+        </div>
+        <div class="filters">
+          <button class="chip chip--active">Alle</button>
+          <button class="chip"><span class="dot" style="--dot: var(--c-rose)"></span>Hoch</button>
+          <button class="chip chip--ghost">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter
+          </button>
+        </div>
+      </div>
+
+      <section class="board">
+
+        <!-- Backlog (eingeklappt) -->
+        <button class="column-collapsed" style="--col: var(--c-slate)" aria-label="Backlog ausklappen">
+          <span class="column__dot"></span>
+          <span class="column-collapsed__title">Backlog</span>
+          <span class="column__count">4</span>
+        </button>
+
+        <!-- Zu erledigen -->
+        <div class="column" style="--col: var(--c-sky)">
+          <header class="column__head">
+            <span class="column__dot"></span>
+            <h2>Zu erledigen</h2>
+            <span class="column__count">3</span>
+            <button class="icon-btn icon-btn--sm" aria-label="Mehr">⋯</button>
+          </header>
+          <div class="column__body">
+            <article class="card">
+              <div class="card__cover" style="--cover: linear-gradient(135deg, #a78bfa, #60a5fa)"></div>
+              <div class="card__tags">
+                <span class="tag tag--violet">Design</span>
+                <span class="tag tag--rose">Dringend</span>
+              </div>
+              <h3 class="card__title">Hero-Bereich: 3 Layout-Varianten</h3>
+              <footer class="card__meta">
+                <span class="meta meta--warn"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Morgen</span>
+                <span class="meta"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>5</span>
+                <div class="avatar-stack avatar-stack--sm">
+                  <span class="avatar avatar--sm" style="--av: #ec4899">JW</span>
+                  <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+                </div>
+              </footer>
+            </article>
+            <article class="card">
+              <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+              <h3 class="card__title">Pinia-Store für Boards anlegen</h3>
+              <footer class="card__meta">
+                <span class="priority priority--mid">Mittel</span>
+                <span class="meta"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>0/4</span>
+                <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+              </footer>
+            </article>
+            <article class="card">
+              <div class="card__tags"><span class="tag tag--sky">Backend</span></div>
+              <h3 class="card__title">REST-Endpunkte für Karten</h3>
+              <footer class="card__meta">
+                <span class="priority priority--high">Hoch</span>
+                <span class="avatar avatar--sm" style="--av: #14b8a6">AK</span>
+              </footer>
+            </article>
+          </div>
+          <button class="column__add">+ Aufgabe</button>
+        </div>
+
+        <!-- In Arbeit -->
+        <div class="column" style="--col: var(--c-amber)">
+          <header class="column__head">
+            <span class="column__dot"></span>
+            <h2>In Arbeit</h2>
+            <span class="column__count">3<small>/4</small></span>
+            <button class="icon-btn icon-btn--sm" aria-label="Mehr">⋯</button>
+          </header>
+          <div class="column__body">
+            <article class="card">
+              <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+              <h3 class="card__title">Drag &amp; Drop zwischen Spalten</h3>
+              <div class="progress">
+                <div class="progress__head"><span>Fortschritt</span><span>65%</span></div>
+                <div class="progress__bar"><span style="width: 65%"></span></div>
+              </div>
+              <footer class="card__meta">
+                <span class="meta"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>5/8</span>
+                <span class="meta"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>12</span>
+                <span class="avatar avatar--sm" style="--av: #6d5dfc">MS</span>
+              </footer>
+            </article>
+            <article class="card">
+              <div class="card__tags"><span class="tag tag--violet">Design</span></div>
+              <h3 class="card__title">Icon-Set vereinheitlichen</h3>
+              <div class="progress">
+                <div class="progress__head"><span>Fortschritt</span><span>30%</span></div>
+                <div class="progress__bar"><span style="width: 30%"></span></div>
+              </div>
+              <footer class="card__meta">
+                <span class="meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>12. Dez</span>
+                <span class="avatar avatar--sm" style="--av: #ec4899">JW</span>
+              </footer>
+            </article>
+            <article class="card">
+              <div class="card__tags"><span class="tag tag--sky">Backend</span></div>
+              <h3 class="card__title">Authentifizierung mit JWT</h3>
+              <footer class="card__meta">
+                <span class="priority priority--high">Hoch</span>
+                <span class="avatar avatar--sm" style="--av: #14b8a6">AK</span>
+              </footer>
+            </article>
+          </div>
+          <button class="column__add">+ Aufgabe</button>
+        </div>
+
+        <!-- Review -->
+        <div class="column" style="--col: var(--c-violet)">
+          <header class="column__head">
+            <span class="column__dot"></span>
+            <h2>Review</h2>
+            <span class="column__count">2</span>
+            <button class="icon-btn icon-btn--sm" aria-label="Mehr">⋯</button>
+          </header>
+          <div class="column__body">
+            <article class="card">
+              <div class="card__tags"><span class="tag tag--teal">Frontend</span></div>
+              <h3 class="card__title">Responsive Navigation</h3>
+              <footer class="card__meta">
+                <span class="meta"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>6/6</span>
+                <span class="avatar avatar--sm" style="--av: #f59e0b">LB</span>
+              </footer>
+            </article>
+            <article class="card">
+              <div class="card__tags"><span class="tag tag--amber">Content</span></div>
+              <h3 class="card__title">Newsletter-Template</h3>
+              <footer class="card__meta">
+                <span class="meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>10. Dez</span>
+                <span class="avatar avatar--sm" style="--av: #f59e0b">LB</span>
+              </footer>
+            </article>
+          </div>
+          <button class="column__add">+ Aufgabe</button>
+        </div>
+
+        <!-- Erledigt (eingeklappt) -->
+        <button class="column-collapsed" style="--col: var(--c-green)" aria-label="Erledigt ausklappen">
+          <span class="column__dot"></span>
+          <span class="column-collapsed__title">Erledigt</span>
+          <span class="column__count">3</span>
+        </button>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

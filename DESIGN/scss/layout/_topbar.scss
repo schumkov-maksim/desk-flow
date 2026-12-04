@@ -1,0 +1,56 @@
+@use "../abstracts" as *;
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.topbar {
+  @include flex-center(20px);
+  padding: 18px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+
+  &__menu { display: none; }
+
+  &__heading h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+
+  &__actions { @include flex-center(12px); }
+
+  .search { margin-left: auto; }
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--text-3);
+  span { color: var(--text-2); }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+}
+
+.board {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  gap: 16px;
+  padding: 4px 28px 28px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 28px;
+  @include scrollbar(10px, #d4d6e4, var(--bg));
+}

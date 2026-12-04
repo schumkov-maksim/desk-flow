@@ -1,0 +1,64 @@
+// =========================================================
+// Desktop (≥ 960 px) – mit Fallbacks, falls kleiner geöffnet
+// =========================================================
+@use "../abstracts" as *;
+@use "../components";
+@use "../layout/topbar";
+@use "../layout/sidebar";
+
+.app {
+  display: grid;
+  grid-template-columns: $sidebar-w 1fr;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+// ---------- Fallbacks ----------
+@include down(laptop) {
+  .topbar .avatar-stack { display: none; }
+}
+
+@include down(tablet) {
+  :root { --col-w: 280px; }
+
+  .app { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: $sidebar-w;
+    transform: translateX(-100%);
+    transition: transform .25s $ease;
+  }
+
+  // Öffnen per Klasse: <div class="app app--nav-open">
+  .app--nav-open .sidebar { transform: none; box-shadow: $shadow-lg; }
+
+  .topbar { gap: 12px; padding: 14px 20px; }
+  .topbar__menu { display: grid; }
+  .toolbar, .board { padding-inline: 20px; }
+  .board { scroll-padding: 0 20px; }
+}
+
+@include down(mobile) {
+  :root { --col-w: calc(100vw - 48px); }
+
+  .topbar { flex-wrap: wrap; }
+  .topbar__heading { flex: 1; min-width: 0; }
+  .topbar__heading h1 { font-size: 17px; overflow: hidden; text-overflow: ellipsis; }
+  .breadcrumb { display: none; }
+
+  .search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
+  .search kbd { display: none; }
+
+  .btn--primary { width: 40px; padding: 0; justify-content: center; }
+  .btn--primary span { display: none; }
+
+  .tabs { width: 100%; }
+  .tab  { flex: 1; }
+  .filters { flex-wrap: nowrap; width: 100%; overflow-x: auto; @include hide-scrollbar; }
+
+  .board { gap: 12px; padding: 4px 24px 20px; scroll-snap-type: x mandatory; scroll-padding: 0 24px; }
+}

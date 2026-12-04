@@ -1,0 +1,111 @@
+@use "../abstracts" as *;
+
+// Schmale Icon-Leiste (Tablet)
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 0;
+  background: var(--sidebar);
+  color: var(--text-inv);
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 6px;
+  }
+
+  &__item,
+  &__project {
+    position: relative;
+    @include grid-center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    color: #8d8eab;
+    transition: background .15s, color .15s;
+
+    @include hover { background: var(--sidebar-hover); color: #fff; }
+  }
+
+  &__item {
+    svg { width: 21px; height: 21px; }
+
+    &--active {
+      background: var(--sidebar-hover);
+      color: #a99dff;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: -15px;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: var(--primary);
+      }
+    }
+
+    &--add { border: 1.5px dashed #3a3a5a; }
+  }
+
+  &__project {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dot);
+    background: color-mix(in srgb, var(--dot) 16%, transparent);
+
+    &--active { box-shadow: 0 0 0 2px var(--sidebar), 0 0 0 4px var(--dot); }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border: 2px solid var(--sidebar);
+    border-radius: 99px;
+    background: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    color: #fff;
+  }
+
+  &__sep {
+    width: 28px;
+    height: 1px;
+    margin: 8px 0;
+    background: #2f2f4d;
+  }
+
+  // Tooltip für Maus / Stift
+  [data-label]::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 12px);
+    z-index: 30;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-4px, -50%);
+    transition: opacity .15s, transform .15s $ease;
+  }
+
+  @media (hover: hover) {
+    [data-label]:hover::after { opacity: 1; transform: translate(0, -50%); }
+  }
+}
