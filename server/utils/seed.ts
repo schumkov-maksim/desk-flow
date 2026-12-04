@@ -83,6 +83,7 @@ export function createSeedBoards(): Board[] {
       subtitle: 'Sprint 14',
       color: 'violet',
       position: 0,
+      version: 0,
       tags: [
         { id: 'design', label: 'Design', color: 'violet' },
         { id: 'frontend', label: 'Frontend', color: 'teal' },
@@ -112,6 +113,7 @@ export function createSeedBoards(): Board[] {
       subtitle: 'Discovery',
       color: 'teal',
       position: 1,
+      version: 0,
       tags: [{ id: 'ux', label: 'UX', color: 'teal' }],
       members: [{ id: 'ms', name: 'Maksim S.', initials: 'MS', color: '#6d5dfc' }],
       columns: [

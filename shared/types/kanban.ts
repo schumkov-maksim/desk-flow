@@ -74,6 +74,8 @@ export interface Board {
   color: StatusColor
   /** Reihenfolge in der Navigation */
   position: number
+  /** Wird bei jedem Speichern erhöht – erkennt gleichzeitige Änderungen */
+  version: number
   columns: Column[]
   cards: Card[]
   tags: Tag[]

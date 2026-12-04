@@ -23,3 +23,6 @@ logs
 .env.*
 !.env.example
 CLAUDE
+
+# Vercel CLI (lokale Projekt-Verknüpfung)
+.vercel

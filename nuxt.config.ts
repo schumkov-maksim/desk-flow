@@ -34,12 +34,7 @@ export default defineNuxtConfig({
     },
   },
 
-  nitro: {
-    storage: {
-      // Board-Daten als JSON-Dateien unter .data/db (in .gitignore)
-      db: { driver: 'fs', base: './.data/db' },
-    },
-  },
+  // Datenspeicher (lokal JSON-Dateien, auf Vercel Upstash Redis): server/plugins/storage.ts
 
   runtimeConfig: {
     public: {
