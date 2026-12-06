@@ -33,6 +33,7 @@ export const moveCardSchema = z.object({
 
 export const createCommentSchema = z.object({
   text: z.string().trim().min(1, 'Kommentar ist leer').max(2000),
+  parentId: z.string().min(1).optional(),
 })
 
 export type CardFields = z.infer<typeof cardFieldsSchema>

@@ -12,19 +12,14 @@ useHead({ title: 'Kalender · Kanban Desk' })
 const dateKey = (date: Date) => date.toISOString().replace(/T.*/, '')
 const dateOf = (key: string) => new Date(`${key}T00:00:00Z`)
 
-function todayKey() {
-  const now = new Date()
-  return dateKey(new Date(now.getTime() - now.getTimezoneOffset() * 60_000))
-}
-
-const initialToday = useState('calendar-today', todayKey)
+const initialToday = useState('calendar-today', localDateKey)
 const today = ref(initialToday.value)
 const pickedDay = useState<string | null>('calendar-picked-day', () => null)
 const selectedDay = computed({
   get: () => pickedDay.value ?? today.value,
   set: (day: string) => { pickedDay.value = day },
 })
-onMounted(() => { today.value = todayKey() })
+onMounted(() => { today.value = localDateKey() })
 
 const monthFormat = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const dayFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeZone: 'UTC' })
@@ -41,7 +36,7 @@ function changeMonth(offset: number) {
 }
 
 function goToToday() {
-  today.value = todayKey()
+  today.value = localDateKey()
   pickedDay.value = null
 }
 

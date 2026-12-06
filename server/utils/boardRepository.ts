@@ -1,5 +1,6 @@
 import type { Board, BoardSummary, Card, Column, Comment } from '#shared/types/kanban'
-import type { CreateCardInput, MoveCardInput, UpdateCardInput } from '#shared/schemas/card'
+import type { CreateCardInput, CreateCommentInput, MoveCardInput, UpdateCardInput } from '#shared/schemas/card'
+import { removeComment } from '#shared/utils/comments'
 import { createSeedBoards } from './seed'
 
 /**
@@ -163,10 +164,15 @@ export function moveCard(boardId: string, cardId: string, { toColumnId, toIndex 
 
 // ---------- Kommentare ----------
 
-export function addComment(boardId: string, cardId: string, authorId: string, text: string): Promise<Comment> {
+export function addComment(boardId: string, cardId: string, authorId: string, input: CreateCommentInput): Promise<Comment> {
   return mutate(boardId, (board) => {
     const card = findCard(board, cardId)
-    const comment: Comment = { id: crypto.randomUUID(), authorId, text, createdAt: new Date().toISOString() }
+    if (input.parentId) {
+      const parent = card.comments.find(comment => comment.id === input.parentId && !comment.deleted)
+      if (!parent || parent.parentId) throw createError({ statusCode: 404, statusMessage: 'Kommentar nicht gefunden' })
+    }
+
+    const comment: Comment = { ...input, id: crypto.randomUUID(), authorId, createdAt: new Date().toISOString() }
     card.comments.push(comment)
     return comment
   })
@@ -176,9 +182,9 @@ export function addComment(boardId: string, cardId: string, authorId: string, te
 export function deleteComment(boardId: string, cardId: string, commentId: string, userId: string): Promise<void> {
   return mutate(boardId, (board) => {
     const card = findCard(board, cardId)
-    const comment = card.comments.find(c => c.id === commentId)
+    const comment = card.comments.find(c => c.id === commentId && !c.deleted)
     if (!comment) throw createError({ statusCode: 404, statusMessage: 'Kommentar nicht gefunden' })
     if (comment.authorId !== userId) throw createError({ statusCode: 403, statusMessage: 'Nur eigene Kommentare können gelöscht werden' })
-    card.comments = card.comments.filter(c => c.id !== commentId)
+    card.comments = removeComment(card.comments, commentId)
   })
 }
