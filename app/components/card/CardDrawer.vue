@@ -310,7 +310,7 @@ async function remove() {
 
         <!-- Kommentare (werden sofort gespeichert) -->
         <section class="block block--comments">
-          <CardComments v-if="card" :card-id="card.id" :comments="card.comments" />
+          <CardComments v-if="card" :key="card.id" :card-id="card.id" :comments="card.comments" />
           <p v-else class="cd__note">Kommentare sind nach dem Anlegen der Aufgabe möglich.</p>
         </section>
       </div>

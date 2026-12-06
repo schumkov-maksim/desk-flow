@@ -13,7 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'board', label: 'Boards', shortLabel: 'Board', icon: 'board', to: null },
   { id: 'tasks', label: 'Meine Aufgaben', shortLabel: 'Meine', icon: 'tasks', to: '/tasks' },
   { id: 'calendar', label: 'Kalender', shortLabel: 'Kalender', icon: 'calendar', to: '/calendar' },
-  { id: 'reports', label: 'Berichte', shortLabel: 'Berichte', icon: 'chart', to: null },
+  { id: 'reports', label: 'Berichte', shortLabel: 'Berichte', icon: 'chart', to: '/reports' },
 ]
 
 export const boardPath = (boardId: string) => `/board/${boardId}`

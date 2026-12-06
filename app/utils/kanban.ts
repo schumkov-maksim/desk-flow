@@ -2,6 +2,11 @@ import type { Card } from '#shared/types/kanban'
 
 const DAY = 24 * 60 * 60 * 1000
 
+/** Lokales Kalenderdatum als YYYY-MM-DD. */
+export function localDateKey(date = new Date()): string {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
+}
+
 function startOfDay(date: Date): number {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
 }

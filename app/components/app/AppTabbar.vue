@@ -9,7 +9,7 @@ watch(() => route.path, () => (projectsOpen.value = false))
 
 <template>
   <nav class="tabbar" aria-label="Hauptnavigation">
-    <template v-for="item in items.slice(0, 3)" :key="item.id">
+    <template v-for="item in items" :key="item.id">
       <NuxtLink
         v-if="item.href"
         :to="item.href"
@@ -54,7 +54,8 @@ watch(() => route.path, () => (projectsOpen.value = false))
 <style scoped lang="scss">
 .tabbar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   height: calc(#{$tabbar-h} + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--border);

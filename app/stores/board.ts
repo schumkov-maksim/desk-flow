@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import type { Board, BoardSummary, Card, Column, Comment } from '#shared/types/kanban'
 import type { CardFields } from '#shared/schemas/card'
+import { removeComment } from '#shared/utils/comments'
 
 /**
  * Board-Zustand. Alle Änderungen laufen über die Server-API;
@@ -86,16 +87,19 @@ export const useBoardStore = defineStore('board', () => {
   /** Aktueller Benutzer (bis es einen Login gibt: runtimeConfig) */
   const currentUserId = useRuntimeConfig().public.currentUserId as string
 
-  async function addComment(cardId: string, text: string): Promise<Comment> {
-    const comment = await $fetch<Comment>(api(`/cards/${cardId}/comments`), { method: 'POST', body: { text } })
-    cardMap.value.get(cardId)?.comments.push(comment)
+  async function addComment(cardId: string, text: string, parentId?: string): Promise<Comment> {
+    const boardId = board.value?.id
+    const comment = await $fetch<Comment>(api(`/cards/${cardId}/comments`), { method: 'POST', body: { text, parentId } })
+    if (board.value?.id === boardId) cardMap.value.get(cardId)?.comments.push(comment)
     return comment
   }
 
   async function deleteComment(cardId: string, commentId: string) {
+    const boardId = board.value?.id
     await $fetch(api(`/cards/${cardId}/comments/${commentId}`), { method: 'DELETE' })
+    if (board.value?.id !== boardId) return
     const card = cardMap.value.get(cardId)
-    if (card) card.comments = card.comments.filter(c => c.id !== commentId)
+    if (card) card.comments = removeComment(card.comments, commentId)
   }
 
   /** Lokale Reihenfolge setzen (z. B. aus Drag & Drop v-model) */

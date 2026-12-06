@@ -37,6 +37,8 @@ export interface Comment {
   authorId: string
   text: string
   createdAt: string
+  parentId?: string
+  deleted?: true
 }
 
 export interface Card {
